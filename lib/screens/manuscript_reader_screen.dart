@@ -345,15 +345,21 @@ class _ManuscriptReaderScreenState extends State<ManuscriptReaderScreen> {
     final themeColors = _resolveColors();
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: themeColors.sheetBg,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AppTheme.sheetRadius)),
       ),
       builder: (ctx) {
         return SafeArea(
-          child: Padding(
+          top: false,
+          child: Container(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(ctx).size.height * 0.78,
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Center(
@@ -381,8 +387,9 @@ class _ManuscriptReaderScreenState extends State<ManuscriptReaderScreen> {
                   style: TextStyle(fontSize: 12, color: themeColors.textSecondary),
                 ),
                 const SizedBox(height: 12),
-                Expanded(
+                Flexible(
                   child: ListView.separated(
+                    shrinkWrap: true,
                     itemCount: chapters.length,
                     separatorBuilder: (_, _) => Divider(color: themeColors.divider, height: 1),
                     itemBuilder: (context, idx) {

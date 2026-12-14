@@ -16,6 +16,7 @@ class ZenSelectionNoteSheet {
   }) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         final bgCard = isDark ? const Color(0xFF1E1E22) : Colors.white;
@@ -23,6 +24,9 @@ class ZenSelectionNoteSheet {
         final textSecondary = isDark ? AppTheme.darkTextSecondary : AppTheme.lightTextSecondary;
 
         return Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(ctx).size.height * 0.80,
+          ),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: bgCard,
@@ -30,9 +34,11 @@ class ZenSelectionNoteSheet {
           ),
           child: SafeArea(
             top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Anotar Selección',
@@ -152,7 +158,8 @@ class ZenSelectionNoteSheet {
                     );
                   },
                 ),
-              ],
+                ],
+              ),
             ),
           ),
         );
